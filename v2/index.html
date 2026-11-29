@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- v2: generated from Figma node 2:56 ("Landing", clean design).
+     Tokens = Figma variables (code syntax var(--…)), classes = Figma components, flexbox = Auto Layout. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadam v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens — collection "Qadam Tokens", mode Light */
+  :root {
+    --color-brand-primary: #4f46e5;
+    --color-brand-strong: #4338ca;
+    --color-bg-page: #ffffff;
+    --color-bg-subtle: #eef2ff;
+    --color-bg-card: #f9fafb;
+    --color-bg-accent: #c7d2fe;
+    --color-bg-icon: #e0e7ff;
+    --color-text-primary: #1e1b4b;
+    --color-text-secondary: #4b5563;
+    --color-text-muted: #6b7280;
+    --color-text-on-brand: #ffffff;
+    --space-xs: 8px; --space-sm: 16px; --space-md: 24px;
+    --space-lg: 32px; --space-xl: 48px; --space-2xl: 80px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, sans-serif; background: var(--color-bg-page); color: var(--color-text-primary); }
+  h1, h2, h3, p { margin: 0; }
+  a { text-decoration: none; }
+
+  /* Text styles */
+  .t-logo  { font: 700 24px/1.2 Inter, sans-serif; }
+  .t-h1    { font: 700 56px/1.15 Inter, sans-serif; }
+  .t-h2    { font: 700 36px/1.2 Inter, sans-serif; }
+  .t-h3    { font: 600 22px/1.3 Inter, sans-serif; }
+  .t-cta   { font: 700 28px/1.2 Inter, sans-serif; }
+  .t-body-l{ font: 400 20px/1.5 Inter, sans-serif; }
+  .t-body  { font: 400 16px/1.5 Inter, sans-serif; }
+
+  /* Component: Button (Style × Size) */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+         border: 0; cursor: pointer; font: 500 16px/1.2 Inter, sans-serif;
+         padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); }
+  .btn--large { font: 600 18px/1.2 Inter, sans-serif; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-md); }
+  .btn--primary   { background: var(--color-brand-primary); color: var(--color-text-on-brand); }
+  .btn--secondary { background: var(--color-bg-page); color: var(--color-brand-primary); }
+  .btn--inverse   { background: var(--color-bg-page); color: var(--color-brand-strong); }
+  .btn:focus-visible, .nav-link:focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }
+
+  /* Component: NavLink */
+  .nav-link { padding: var(--space-xs); font: 500 16px/1.2 Inter, sans-serif; color: var(--color-text-secondary); }
+
+  /* Component: HabitRow */
+  .habit-row { display: flex; justify-content: space-between; align-items: center;
+               padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md);
+               background: var(--color-bg-page); font: 500 16px/1.2 Inter, sans-serif; list-style: none; }
+  .habit-row__streak { color: var(--color-brand-primary); }
+
+  /* Component: FeatureCard */
+  .feature-card { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-sm);
+                  padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--color-bg-card); }
+  .feature-card__icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--color-bg-icon); }
+  .feature-card p { color: var(--color-text-muted); }
+
+  /* Layout (Auto Layout frames) */
+  .container { max-width: 1280px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-md) var(--space-2xl); }
+  .nav { display: flex; align-items: center; gap: var(--space-md); }
+  .hero-band { background: var(--color-bg-subtle); }
+  .hero { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xl); padding: var(--space-xl) var(--space-2xl); }
+  .hero__content { display: flex; flex-direction: column; gap: var(--space-lg); max-width: 620px; }
+  .hero__content .t-body-l { max-width: 560px; color: var(--color-text-secondary); }
+  .actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+  .hero__preview { flex: 0 0 400px; height: 400px; display: flex; flex-direction: column; gap: var(--space-md);
+                   margin: 0; padding: var(--space-xl); border-radius: var(--radius-xl); background: var(--color-bg-accent); }
+  .features { display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-xl) var(--space-2xl); }
+  .feature-grid { display: flex; gap: var(--space-lg); }
+  .cta-section { padding: 0 var(--space-2xl) 60px; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md);
+         padding: var(--space-xl); border-radius: var(--radius-xl); background: var(--color-brand-strong); color: var(--color-text-on-brand); }
+
+  /* Responsive — not in the Figma frame, added by the agent */
+  @media (max-width: 900px) {
+    .header, .hero, .features { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+    .cta-section { padding: 0 var(--space-sm) var(--space-xl); }
+    .nav .nav-link { display: none; }
+    .hero, .feature-grid, .cta { flex-direction: column; align-items: stretch; }
+    .hero__preview { flex-basis: auto; height: auto; }
+    .t-h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<header class="header container">
+  <a class="t-logo" href="#" style="color:var(--color-text-primary)">Qadam</a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="#">Pricing</a>
+    <a class="nav-link" href="#">About</a>
+    <a class="btn btn--primary" href="#">Sign in</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-band">
+    <div class="hero container">
+      <div class="hero__content">
+        <h1 class="t-h1">Build habits that actually stick</h1>
+        <p class="t-body-l">Qadam turns small daily steps into big results. Track habits, see streaks and stay motivated with friends.</p>
+        <div class="actions">
+          <a class="btn btn--primary btn--large" href="#">Get started</a>
+          <button class="btn btn--secondary btn--large" type="button">Watch demo</button>
+        </div>
+      </div>
+      <ul class="hero__preview" aria-label="Example habits">
+        <li class="habit-row"><span>Morning run</span><span class="habit-row__streak">🔥 12</span></li>
+        <li class="habit-row"><span>Read 20 pages</span><span class="habit-row__streak">🔥 5</span></li>
+        <li class="habit-row"><span>Drink water</span><span class="habit-row__streak">🔥 30</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="features container" id="features">
+    <h2 class="t-h2">Why Qadam?</h2>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-card__icon" aria-hidden="true"></div><h3 class="t-h3">Daily streaks</h3><p class="t-body">See your progress every day and never break the chain.</p></article>
+      <article class="feature-card"><div class="feature-card__icon" aria-hidden="true"></div><h3 class="t-h3">Friends</h3><p class="t-body">Share goals with friends and keep each other accountable.</p></article>
+      <article class="feature-card"><div class="feature-card__icon" aria-hidden="true"></div><h3 class="t-h3">Insights</h3><p class="t-body">Weekly charts show which habits work best for you.</p></article>
+    </div>
+  </section>
+
+  <section class="cta-section container">
+    <div class="cta">
+      <h2 class="t-cta">Start your first streak today — it's free.</h2>
+      <a class="btn btn--inverse btn--large" href="#">Download app</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

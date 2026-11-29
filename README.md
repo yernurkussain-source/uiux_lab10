@@ -38,7 +38,9 @@ To view the pages, run `python -m http.server 8765` inside `lab10/`, then open `
 
    ![VS Code: Figma MCP server running, 52 tools discovered](screenshots/vscode-mcp-running.webp)
 
-4. In Copilot Chat (Agent mode), type `#get_design_context`. The Figma tools (`get_design_context`, `get_screenshot`, `get_metadata`, `get_variable_defs`, `use_figma` …) appear in the list. If they don't, restart VS Code.
+4. In Copilot Chat (Agent mode), type `#get_design_context`. The Figma tools (`get_design_context`, `get_screenshot`, `get_metadata`, `get_variable_defs`, `use_figma` …) appear in the list. If they don't, restart VS Code. In our setup, typing `#get_design_context` in the VS Code chat (Agent mode) inserted the Figma tool as a tool chip:
+
+   ![VS Code chat: #get_design_context resolved to the Figma MCP tool](screenshots/vscode-get-design-context.png)
 
 > Note: the generation in this repo was done with an AI coding agent (Claude Code) connected to the **same remote server** `https://mcp.figma.com/mcp`, signed in with the student Figma account. The tools and prompts are identical to the VS Code + Copilot setup.
 

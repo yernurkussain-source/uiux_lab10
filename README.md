@@ -33,8 +33,12 @@ To view the pages, run `python -m http.server 8765` inside `lab10/`, then open `
 ## 1. MCP setup
 
 1. In VS Code, run `MCP: Add Server…` → HTTP → `https://mcp.figma.com/mcp`. This writes [.vscode/mcp.json](.vscode/mcp.json).
-2. Click **Start** above the server entry, then sign in to Figma in the browser and allow access.
-3. In Copilot Chat (Agent mode), type `#get_design_context`. The Figma tools (`get_design_context`, `get_screenshot`, `get_metadata`, `get_variable_defs`, `use_figma` …) appear in the list. If they don't, restart VS Code.
+2. Run `MCP: List Servers` → `figma` → **Start Server**, then sign in to Figma in the browser and allow access.
+3. The Output panel (`MCP: figma`) shows `Connection state: Running`, then the OAuth discovery, then `Discovered 52 tools`:
+
+   ![VS Code: Figma MCP server running, 52 tools discovered](screenshots/vscode-mcp-running.webp)
+
+4. In Copilot Chat (Agent mode), type `#get_design_context`. The Figma tools (`get_design_context`, `get_screenshot`, `get_metadata`, `get_variable_defs`, `use_figma` …) appear in the list. If they don't, restart VS Code.
 
 > Note: the generation in this repo was done with an AI coding agent (Claude Code) connected to the **same remote server** `https://mcp.figma.com/mcp`, signed in with the student Figma account. The tools and prompts are identical to the VS Code + Copilot setup.
 
